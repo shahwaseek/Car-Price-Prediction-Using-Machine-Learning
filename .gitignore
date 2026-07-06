@@ -1,0 +1,41 @@
+# Python Virtual Environments
+venv/
+env/
+.venv/
+ENV/
+
+# Python caching
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Node dependencies
+node_modules/
+frontend/node_modules/
+
+# Local configuration & builds
+frontend/dist/
+frontend/build/
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+temp_upload.csv
+
+# IDEs and editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
