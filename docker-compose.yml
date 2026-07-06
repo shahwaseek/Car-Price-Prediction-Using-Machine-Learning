@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  web-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: car_price_predictor_app
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount the model and dataset so they can be easily replaced or updated on the host
+      - ./car_data.csv:/app/car_data.csv
+      - ./car_price_predictor_model.pkl:/app/car_price_predictor_model.pkl
+    restart: always

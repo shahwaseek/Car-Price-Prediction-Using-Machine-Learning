@@ -3,6 +3,7 @@ import sys
 import shutil
 import pandas as pd
 from fastapi import FastAPI, UploadFile, File, HTTPException
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
@@ -336,6 +337,11 @@ def download_model():
         filename="car_price_predictor_model.pkl",
         media_type="application/octet-stream"
     )
+
+# Serve React frontend static files if built
+frontend_dist_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "frontend", "dist")
+if os.path.exists(frontend_dist_path):
+    app.mount("/", StaticFiles(directory=frontend_dist_path, html=True), name="static")
 
 if __name__ == "__main__":
     import uvicorn

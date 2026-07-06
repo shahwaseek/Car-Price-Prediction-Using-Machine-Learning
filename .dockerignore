@@ -1,0 +1,35 @@
+# Exclude local virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# Exclude node modules and local frontend builds
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# Exclude python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Exclude git repository files
+.git/
+.gitignore
+frontend/.gitignore
+
+# Exclude IDE settings
+.idea/
+.vscode/
+
+# Exclude miscellaneous files not needed in container
+files/
+run.bat
+Dockerfile
+docker-compose.yml
+.dockerignore
+README.md
+frontend/README.md
